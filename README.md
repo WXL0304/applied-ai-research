@@ -1,6 +1,8 @@
 # Applied AI research
 
-![Project cover illustration](docs/cover.svg)
+![Applied AI research: short, sourced notes and repeatable experiments](docs/cover.png)
+
+**[Overview](https://wxl0304.github.io/ai-skills-hub/research/)**
 
 Short notes and small experiments on using AI in business work. Each note has a source list that a script checks, and each experiment can be run again.
 
