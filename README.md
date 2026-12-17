@@ -6,7 +6,7 @@
 
 Short notes and small experiments on using AI in business work. Each note has a source list that a script checks, and each experiment can be run again.
 
-Written by Isaac Wang with Claude.
+Written by XLWave Labs with Claude.
 
 ## Contents
 
@@ -22,6 +22,8 @@ Model and tool benchmarks, AI commercialization and technical notes will be adde
 Python 3.10 or later, no packages to install.
 
 ```
+git clone https://github.com/WXL0304/applied-ai-research.git
+cd applied-ai-research
 python -m unittest discover tests
 python experiments/minutes-checker/run.py
 ```
