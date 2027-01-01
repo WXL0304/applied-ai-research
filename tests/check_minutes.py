@@ -32,7 +32,7 @@ FOR = r"sa(?:y|ys|id) yes|agree(?:d|s)?|approve[ds]?|accept(?:ed|s)?|confirm(?:e
 AGAINST = r"declin(?:e|ed|es|ing)|reject(?:ed|s)?|refuse[ds]?|turn(?:ed|ing)? down|cancel(?:s|led|ed|ling)?|drop(?:ped|ping|s)?|rul(?:e|ed|ing) out|" \
           r"oppose[ds]?|against|scrap(?:ped|ping)?|abandon(?:ed)?|pull(?:ed|ing)? out|withdr[ae]wn?|withdrew|disagree[ds]?|postpon(?:e|ed|ing)|say no|said no"
 DECISION = re.compile(rf"\b(?:(?P<yes>{FOR})|(?P<no>{AGAINST}))\b")
-NOT = re.compile(r"\b(?:not(?! only)|never|cannot|no longer|\w+n't|nobody|no one|without|unable)\b")
+NOT = re.compile(r"\b(?:not(?! only)|never|cannot|no longer|(?!can't (?:believe|wait|help))\w+n't|nobody|no one|without|unable)\b")
 OPEN = re.compile(r"\b(?:if|whether|unless|until|might|maybe|perhaps|could|would|may|should|before we|consider\w*|discuss\w*|ask\w*|wait\w*)\b|\?")
 CLAUSE = re.compile(r"(?<=[.?!;])\s+|\n+|,?\s+\b(?:but|however|although|though|while|whereas|and)\b\s+|,\s+")
 
@@ -44,11 +44,12 @@ def stem(word):
 def decisions(text):
     """(topic words, True for and False against, clause) for each settled decision; questions and conditions are left out."""
     out, recent = [], [set(), set(), set()]
-    for clause in CLAUSE.split(text):
+    for clause in CLAUSE.split(re.sub(r"[^\S\n]+", " ", text)):
         low = re.sub(r"\bMay\b", "month", clause).lower().replace("\u2019", "'")
         words = {stem(w) for w in re.findall(r"[a-z]{3,}", DECISION.sub(" ", NOT.sub(" ", low))) if w not in PLAIN}
         verbs = list(DECISION.finditer(low))
-        if verbs and not OPEN.search(low):
+        echo = not words and all(v["yes"] and v["yes"].startswith(("agree", "confirm")) for v in verbs)  # "Yes, agreed." may support a no
+        if verbs and not echo and not OPEN.search(low):
             # "agreed not to renew" and "declined to renew" are against, "refused to cancel" is for.
             turns = sum(bool(v["no"]) for v in verbs) + len(NOT.findall(low[:verbs[-1].start()]))
             out.append((words or set().union(*recent), turns % 2 == 0, clause.strip()))
@@ -146,8 +147,9 @@ def check(transcript, minutes, facts=(), speaker="You"):
     prose = "\n".join(ln for ln in minutes.splitlines() if not ln.lstrip().startswith(("|", "#")))
     talk = decisions(re.sub(r"(?m)^\s*(?:\[[^\]]*\]\s*)?[^:\n]{1,40}:\s*", "", transcript))
     for topic, way, clause in decisions(prose):
-        same = [(len(topic & t), w, c) for t, w, c in talk if topic & t]
-        best = [x for x in same if x[0] == max(y[0] for y in same)]
+        same = [(len(topic & t), w, c) for t, w, c in talk if 2 * len(topic & t) > len(topic)]
+        most = max((x[0] for x in same), default=0)
+        best = [x for x in same if x[0] == most]
         if best and best[-1][1] != way:
             out.append(("reversed", f"{clause!r}, but the transcript says {best[-1][2]!r}"))
     found, rows = actions(minutes)

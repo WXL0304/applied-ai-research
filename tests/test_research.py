@@ -30,10 +30,11 @@ class Research(unittest.TestCase):
             row = next(ln for ln in table.splitlines() if ln.startswith(f"| {name} "))
             self.assertEqual(row.split("|")[3].strip(), str(hits), name)
 
-    def test_published_table_of_varied_wording(self):
+    def test_published_tables_of_varied_wording(self):
         table = (ROOT / "experiments" / "minutes-checker" / "README.md").read_text(encoding="utf-8")
-        for kind, (cases, hits, alarms) in run.varied().items():
-            self.assertIn(f"| {kind} | {cases} | {hits if kind != 'clean' else '-'} | {alarms} |", table)
+        for name, first in (("cases.json", {}), ("blind.json", {"reversed": "6, 0 | ", "swapped": "3, 0 | ", "clean": "-, 1 | "})):
+            for kind, (cases, hits, alarms) in run.varied(name).items():
+                self.assertIn(f"| {kind} | {cases} | {first.get(kind, '')}{hits if kind != 'clean' else '-'} | {alarms} |", table)
 
     def hints(self, talk, text):
         return [kind for kind, _ in check_minutes.check(talk, f"# M\n\n{text}\n") if kind in ("swap", "reversed")]
@@ -51,6 +52,12 @@ class Research(unittest.TestCase):
         self.assertEqual(self.hints(talk, "We agreed to the exclusive deal."), ["reversed"])
         self.assertEqual(self.hints(talk, "We rejected the insurance."), [])  # never discussed, so nothing to compare
         self.assertEqual(self.hints("Ana: We accept the pilot.\nAna: Sorry, no. We decline the pilot.", "Ana accepted the pilot."), ["reversed"])
+
+    def test_correct_minutes_that_once_gave_a_false_alarm(self):
+        for talk, text in (("Ana: We cancel the trip.\nBen: Yes, agreed.", "The trip is cancelled."),
+                           ("Ana: We keep the Porto office.\nBen: The Braga office will close.", "The Braga office was dropped."),
+                           ("Ana: I can't believe they accepted the offer!", "They accepted the offer.")):
+            self.assertEqual(self.hints(talk, text), [], text)
 
     def test_swapped_numbers(self):
         talk = "You: We have forty-five guides, the fee is $900 and 35 percent are new."

@@ -1,6 +1,6 @@
 """Plant one known error in each of many synthetic meeting minutes and count how many the checker finds.
 
-  python experiments/minutes-checker/run.py        prints both tables in README.md; same seed, same result
+  python experiments/minutes-checker/run.py        prints the tables in README.md; same seed, same result
 """
 import json
 import random
@@ -56,12 +56,12 @@ def run(n=200, seed=1):
     return n, out
 
 
-def varied(path=Path(__file__).with_name("cases.json")):
+def varied(name="cases.json"):
     """Short meetings in different words, each with correct minutes and, for two kinds, minutes with the error.
 
     Returns {kind: [cases, errors found, false alarms on the correct minutes]}, counting only the findings of that kind."""
     out = {}
-    for case in json.loads(path.read_text(encoding="utf-8")):
+    for case in json.loads(Path(__file__).with_name(name).read_text(encoding="utf-8")):
         def hints(text):
             return {kind for kind, _ in check(case["talk"], f"# Minutes\n\n{text}\n")} & {"swap", "reversed"}
         row = out.setdefault(case["kind"], [0, 0, 0])
@@ -76,6 +76,7 @@ if __name__ == "__main__":
     print(f"| Planted error | Found out of {n} |\n|---|---:|")
     for k, v in out.items():
         print(f"| {k} | {v} |")
-    print("\n| Different wording | Cases | Errors found | False alarms |\n|---|---:|---:|---:|")
-    for k, (cases, hits, alarms) in varied().items():
-        print(f"| {k} | {cases} | {hits if k != 'clean' else '-'} | {alarms} |")
+    for name in ("cases.json", "blind.json"):
+        print(f"\n| {name} | Cases | Errors found | False alarms |\n|---|---:|---:|---:|")
+        for k, (cases, hits, alarms) in varied(name).items():
+            print(f"| {k} | {cases} | {hits if k != 'clean' else '-'} | {alarms} |")
