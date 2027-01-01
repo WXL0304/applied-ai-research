@@ -1,0 +1,242 @@
+[
+{
+"kind": "reversed",
+"talk": "Mia: So, do we go with the Harbor venue?\nYou: No, it is too far from the station. We decline it.\nMia: Fine, I will look for another place.",
+"right": "The team declined the Harbor venue.",
+"wrong": "The team approved the Harbor venue."
+},
+{
+"kind": "reversed",
+"talk": "Omar: The board approved the new travel policy last night.\nYou: Good, we can tell staff.",
+"right": "The board approved the new travel policy.",
+"wrong": "The board rejected the new travel policy."
+},
+{
+"kind": "reversed",
+"talk": "You: We won't renew the cleaning contract in March.\nLee: Understood, I will tell the supplier.",
+"right": "We will not renew the cleaning contract.",
+"wrong": "We will renew the cleaning contract."
+},
+{
+"kind": "reversed",
+"talk": "Ines: I like the second logo more.\nYou: Me too. We are going with the second logo.",
+"right": "The second logo was chosen.",
+"wrong": "The second logo was turned down."
+},
+{
+"kind": "reversed",
+"talk": "Raj: If the audit is clean, we could cancel the insurance review.\nYou: Let's keep the insurance review anyway.",
+"right": "The insurance review stays; we keep it.",
+"wrong": "The insurance review is cancelled."
+},
+{
+"kind": "reversed",
+"talk": "Tom: Should we drop the paper newsletter?\nYou: Yes. We drop the paper newsletter after May.",
+"right": "The paper newsletter is dropped after May.",
+"wrong": "We keep the paper newsletter after May."
+},
+{
+"kind": "reversed",
+"talk": "You: We agree to the longer warranty, but we do not accept the delivery penalty.\nKai: I can live with that.",
+"right": "We agreed to the longer warranty and did not accept the delivery penalty.",
+"wrong": "We agreed to the longer warranty and accepted the delivery penalty."
+},
+{
+"kind": "reversed",
+"talk": "Nora: The committee turned down the parking request.\nYou: That is a pity.",
+"right": "The parking request was turned down.",
+"wrong": "The parking request was approved."
+},
+{
+"kind": "reversed",
+"talk": "You: At first I wanted to accept the early payment discount.\nSam: The fee eats it up.\nYou: Right, then we reject the early payment discount.",
+"right": "The early payment discount was rejected.",
+"wrong": "The early payment discount was accepted."
+},
+{
+"kind": "reversed",
+"talk": "Ana: We have not approved the overtime budget yet.\nYou: Then I will wait for it.",
+"right": "The overtime budget is not approved yet.",
+"wrong": "The overtime budget is approved."
+},
+{
+"kind": "reversed",
+"talk": "Ben: Our lawyers signed off the data agreement this morning.\nYou: Great news.",
+"right": "Their lawyers signed off the data agreement.",
+"wrong": "Their lawyers did not sign off the data agreement."
+},
+{
+"kind": "reversed",
+"talk": "You: Nobody objected to the training week in June, so we go ahead with the training week.\nEva: Perfect.",
+"right": "The training week in June goes ahead.",
+"wrong": "The training week in June is cancelled."
+},
+{
+"kind": "reversed",
+"talk": "Lena: We had to postpone the product launch because the labels are late.\nYou: What is the new date?\nLena: No new date yet.",
+"right": "The product launch is postponed, with no new date.",
+"wrong": "The product launch goes ahead."
+},
+{
+"kind": "reversed",
+"talk": "Max: Not only did they accept the pilot, they also want the reports.\nYou: Wonderful.",
+"right": "They accepted the pilot and want the reports.",
+"wrong": "They declined the pilot and want the reports."
+},
+{
+"kind": "reversed",
+"talk": "You: I would say no to the exclusive deal.\nPia: Same here. We are against the exclusive deal.",
+"right": "Both sides are against the exclusive deal.",
+"wrong": "Both sides agreed to the exclusive deal."
+},
+{
+"kind": "reversed",
+"talk": "Gus: Can you still offer free onboarding?\nYou: We can't offer free onboarding any more.",
+"right": "We cannot offer free onboarding any more.",
+"wrong": "We can offer free onboarding."
+},
+{
+"kind": "reversed",
+"talk": "Ida: The school said yes to the museum trip.\nYou: I will book the bus.",
+"right": "The school said yes to the museum trip.",
+"wrong": "The school refused the museum trip."
+},
+{
+"kind": "reversed",
+"talk": "You: Let's hire the second engineer now.\nFay: I will post the job.",
+"right": "We will hire the second engineer now.",
+"wrong": "We will not hire the second engineer now."
+},
+{
+"kind": "swapped",
+"talk": "Mia: We have 14 shops and 230 employees.\nYou: Thanks.",
+"right": "They have 14 shops and 230 employees.",
+"wrong": "They have 230 shops and 14 employees."
+},
+{
+"kind": "swapped",
+"talk": "You: The pilot takes six weeks and costs $900 a month.\nLee: Fine.",
+"right": "The pilot takes 6 weeks at $900 a month.",
+"wrong": "The pilot takes 900 weeks at $6 a month."
+},
+{
+"kind": "swapped",
+"talk": "Omar: Delivery takes 12 days and the warranty is 24 months.\nYou: Noted.",
+"right": "Delivery takes 12 days; the warranty is 24 months.",
+"wrong": "Delivery takes 24 days; the warranty is 12 months."
+},
+{
+"kind": "swapped",
+"talk": "Raj: Of the 80 tickets, 35 percent are about billing.\nYou: That is a lot.",
+"right": "35% of the 80 tickets are about billing.",
+"wrong": "80% of the 35 tickets are about billing."
+},
+{
+"kind": "swapped",
+"talk": "Ines: We need five laptops and eighteen headsets.\nYou: I will order them.",
+"right": "We order 5 laptops and 18 headsets.",
+"wrong": "We order 18 laptops and 5 headsets."
+},
+{
+"kind": "swapped",
+"talk": "Tom: The hall holds 120 people and costs 700 euros a day.\nYou: OK.",
+"right": "The hall holds 120 people and costs 700 euros a day.",
+"wrong": "The hall holds 700 people and costs 120 euros a day."
+},
+{
+"kind": "swapped",
+"talk": "You: Basic costs 20 dollars and premium costs 50 dollars.\nKai: Clear.",
+"right": "Basic costs 20 dollars and premium costs 50 dollars.",
+"wrong": "Basic costs 50 dollars and premium costs 20 dollars."
+},
+{
+"kind": "swapped",
+"talk": "Nora: Churn went from 9 to 4 percent this year.\nYou: Impressive.",
+"right": "Churn went from 9 to 4 percent.",
+"wrong": "Churn went from 4 to 9 percent."
+},
+{
+"kind": "swapped",
+"talk": "Sam: We run 3 warehouses, 41 trucks and 7 vans.\nYou: And drivers?\nSam: 60 drivers.",
+"right": "They run 3 warehouses, 41 trucks and 7 vans with 60 drivers.",
+"wrong": "They run 3 warehouses, 7 trucks and 41 vans with 60 drivers."
+},
+{
+"kind": "swapped",
+"talk": "Ana: The survey had 400 answers in 10 days.\nYou: Nice.",
+"right": "The survey got 400 answers within 10 days.",
+"wrong": "The survey got 10 answers within 400 days."
+},
+{
+"kind": "swapped",
+"talk": "Ben: Two nurses cover 30 beds at night.\nYou: I see.",
+"right": "At night 2 nurses cover 30 beds.",
+"wrong": "At night 30 nurses cover 2 beds."
+},
+{
+"kind": "swapped",
+"talk": "Eva: The course has 8 modules, each 45 minutes long.\nYou: Good length.",
+"right": "The course has 8 modules of 45 minutes.",
+"wrong": "The course has 45 modules of 8 minutes."
+},
+{
+"kind": "clean",
+"talk": "You: We have 12 new customers this month.\nLee: And 12 people on the team, right?\nYou: Yes, 12.",
+"right": "12 customers joined this month; the team has 12 people.",
+"wrong": ""
+},
+{
+"kind": "clean",
+"talk": "Mia: The June 3 workshop has 25 seats.\nYou: I need 3 seats.",
+"right": "The workshop on 3 June has 25 seats. We need 3 seats.",
+"wrong": ""
+},
+{
+"kind": "clean",
+"talk": "You: We approved the budget.\nOmar: And the hiring plan?\nYou: We have not approved the hiring plan.",
+"right": "The budget was approved. The hiring plan was not approved.",
+"wrong": ""
+},
+{
+"kind": "clean",
+"talk": "Raj: We rejected the first draft and accepted the second draft.\nYou: Good.",
+"right": "The first draft was rejected and the second draft was accepted.",
+"wrong": ""
+},
+{
+"kind": "clean",
+"talk": "You: Would you accept a later start?\nIda: If the price stays, yes, we accept a later start.",
+"right": "They accept a later start if the price stays.",
+"wrong": ""
+},
+{
+"kind": "clean",
+"talk": "Tom: I disagree with the colour, but the layout is approved.\nYou: We will change the colour.",
+"right": "The layout is approved. Tom disagreed with the colour, so we change it.",
+"wrong": ""
+},
+{
+"kind": "clean",
+"talk": "Ana: The 2 day course costs 300 euros, the 5 day course 600 euros.\nYou: Send me both.",
+"right": "A course of 2 days costs 300 euros; 5 days cost 600 euros.",
+"wrong": ""
+},
+{
+"kind": "clean",
+"talk": "You: No problem, we accept the new terms.\nKai: Thank you.",
+"right": "We accepted the new terms.",
+"wrong": ""
+},
+{
+"kind": "clean",
+"talk": "Nora: We keep the office in Porto and drop the one in Braga.\nYou: When?\nNora: In 4 months.",
+"right": "The Porto office stays. The Braga office will be dropped in 4 months.",
+"wrong": ""
+},
+{
+"kind": "clean",
+"talk": "Sam: It's not that we oppose the merger, we need more time.\nYou: How much?\nSam: 2 weeks.",
+"right": "Sam does not oppose the merger and needs 2 weeks.",
+"wrong": ""
+}
+]

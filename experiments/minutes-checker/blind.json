@@ -1,0 +1,362 @@
+[
+ {
+  "kind": "reversed",
+  "talk": "Maria: Where are we on the warehouse move?\nTom: The landlord wants an answer by Friday.\nMaria: Then let's go ahead with the move.\nTom: Good, I'll tell him.",
+  "right": "The team decided to go ahead with the warehouse move. Tom will inform the landlord.",
+  "wrong": "The team decided not to go ahead with the warehouse move. Tom will inform the landlord."
+ },
+ {
+  "kind": "reversed",
+  "talk": "You: Did you look at the exclusivity clause?\nHelen: I did, and we can't accept it. Legal is very clear on that.\nYou: Understood, I'll take it out.",
+  "right": "Helen's side cannot accept the exclusivity clause, so we will remove it.",
+  "wrong": "Helen's side accepts the exclusivity clause, and it stays in the contract."
+ },
+ {
+  "kind": "reversed",
+  "talk": "Priya: The board discussed the Berlin office yesterday.\nJonas: And?\nPriya: They turned it down. Too expensive for this year.",
+  "right": "The board rejected the Berlin office because of the cost.",
+  "wrong": "The board approved the Berlin office despite the cost."
+ },
+ {
+  "kind": "reversed",
+  "talk": "Sam: Should we renew with the cleaning company?\nAnita: Honestly, no. Three complaints in one month.\nSam: Okay, we won't renew then.",
+  "right": "The contract with the cleaning company will not be renewed after repeated complaints.",
+  "wrong": "The contract with the cleaning company will be renewed despite repeated complaints."
+ },
+ {
+  "kind": "reversed",
+  "talk": "Leo: Finance signed off on the new laptops this morning.\nGrace: Finally! I'll place the order today.",
+  "right": "Finance approved the purchase of new laptops. Grace will order them today.",
+  "wrong": "Finance declined the purchase of new laptops. Grace will hold the order."
+ },
+ {
+  "kind": "reversed",
+  "talk": "You: Can you live with the later delivery date?\nMr. Okafor: Yes, that's fine for us, as long as the quality is right.",
+  "right": "Mr. Okafor agreed to the later delivery date provided quality is right.",
+  "wrong": "Mr. Okafor did not agree to the later delivery date."
+ },
+ {
+  "kind": "reversed",
+  "talk": "Dana: We've had two candidates for the analyst role.\nPeter: I liked Ms. Lund. Let's make her an offer.\nDana: I'll send it tomorrow.",
+  "right": "Ms. Lund will receive an offer for the analyst role.",
+  "wrong": "Ms. Lund will not receive an offer for the analyst role."
+ },
+ {
+  "kind": "reversed",
+  "talk": "Carl: Are we still doing the trade fair in Milan?\nNina: No, we're skipping it this year, the stand costs are insane.\nCarl: Fine by me.",
+  "right": "The company will not attend the Milan trade fair this year due to stand costs.",
+  "wrong": "The company will attend the Milan trade fair this year."
+ },
+ {
+  "kind": "reversed",
+  "talk": "You: What about the price increase?\nBeth: I spoke to my boss and he's not willing to pay more than last year.\nYou: That's a pity.",
+  "right": "Beth's boss refused the price increase.",
+  "wrong": "Beth's boss accepted the price increase."
+ },
+ {
+  "kind": "reversed",
+  "talk": "Omar: The pilot ran for six weeks and the numbers look good.\nJulia: I'm convinced. Roll it out to all stores.",
+  "right": "Julia decided to roll out the pilot to all stores.",
+  "wrong": "Julia decided against rolling out the pilot to all stores."
+ },
+ {
+  "kind": "reversed",
+  "talk": "Ivan: The supplier offers us payment after delivery.\nClaire: Great, we take that.\nIvan: I'll confirm in writing.",
+  "right": "Claire accepted the supplier's offer of payment after delivery.",
+  "wrong": "Claire rejected the supplier's offer of payment after delivery."
+ },
+ {
+  "kind": "reversed",
+  "talk": "Ruth: I don't think we should launch in March. The app keeps crashing.\nBen: Agreed. We postpone.\nRuth: I'll update the roadmap.",
+  "right": "The March launch is postponed because of app crashes.",
+  "wrong": "The launch will go ahead in March as planned."
+ },
+ {
+  "kind": "reversed",
+  "talk": "You: Would you be open to a two-year term?\nFrank: No way, we only sign for one year at a time.",
+  "right": "Frank ruled out a two-year term; they only sign year by year.",
+  "wrong": "Frank agreed to a two-year term."
+ },
+ {
+  "kind": "reversed",
+  "talk": "Elena: Marketing asked for an extra freelancer.\nHugo: Not in this quarter, sorry. The budget is gone.\nElena: I'll let them know.",
+  "right": "The request for an extra freelancer was denied this quarter since the budget is used up.",
+  "wrong": "The request for an extra freelancer was granted this quarter."
+ },
+ {
+  "kind": "reversed",
+  "talk": "Tina: So do we keep the Friday newsletter?\nMark: Yes, keep it. Readers love it.\nTina: Perfect.",
+  "right": "The Friday newsletter will continue because it is popular with readers.",
+  "wrong": "The Friday newsletter will be discontinued."
+ },
+ {
+  "kind": "reversed",
+  "talk": "Alan: The client saw the second draft.\nSofia: Were they happy?\nAlan: Very. They gave us the green light for printing.",
+  "right": "The client approved the second draft for printing.",
+  "wrong": "The client did not approve the second draft for printing."
+ },
+ {
+  "kind": "reversed",
+  "talk": "You: Is the penalty clause still a problem?\nDiane: No, our lawyers have no objection any more.\nYou: Great, then it stays.",
+  "right": "Diane's lawyers no longer object to the penalty clause, so it remains in the contract.",
+  "wrong": "Diane's lawyers still object to the penalty clause, so it will be removed."
+ },
+ {
+  "kind": "reversed",
+  "talk": "Kofi: Can the night shift be cancelled over Christmas?\nLaura: Yes, we'll close the line from the 23rd.\nKofi: The team will be happy.",
+  "right": "The night shift is cancelled over Christmas.",
+  "wrong": "The night shift will run over Christmas."
+ },
+ {
+  "kind": "reversed",
+  "talk": "Mia: Do we want to outsource payroll?\nGeorge: I've thought about it a lot. I'd rather keep it in-house.\nMia: Okay, in-house it is.",
+  "right": "Payroll stays in-house and will not be outsourced.",
+  "wrong": "Payroll will be outsourced."
+ },
+ {
+  "kind": "reversed",
+  "talk": "Paul: The union answered last night.\nIngrid: What did they say?\nPaul: They said yes to the new shift model.",
+  "right": "The union agreed to the new shift model.",
+  "wrong": "The union rejected the new shift model."
+ },
+ {
+  "kind": "reversed",
+  "talk": "You: Can we use your logo on our website?\nVictor: I'm afraid that's not possible, our brand team never allows it.\nYou: No problem.",
+  "right": "Victor did not give permission to use their logo on our website.",
+  "wrong": "Victor gave permission to use their logo on our website."
+ },
+ {
+  "kind": "reversed",
+  "talk": "Nora: IT wants to switch to the new ticket system in May.\nSteve: Let's do it. The old one is a nightmare.\nNora: I'll tell them.",
+  "right": "Steve agreed to switch to the new ticket system in May.",
+  "wrong": "Steve opposed the switch to the new ticket system in May."
+ },
+ {
+  "kind": "reversed",
+  "talk": "Yuki: Shall I cancel the order with Brandt?\nRobert: Please don't. We still need those parts.\nYuki: Okay, I'll leave it.",
+  "right": "The order with Brandt will not be cancelled because the parts are still needed.",
+  "wrong": "The order with Brandt will be cancelled."
+ },
+ {
+  "kind": "reversed",
+  "talk": "Lisa: The insurance company called about the water damage.\nDavid: Will they pay?\nLisa: They won't cover it, because the pipe was too old.",
+  "right": "The insurer will not cover the water damage because the pipe was too old.",
+  "wrong": "The insurer will cover the water damage."
+ },
+ {
+  "kind": "reversed",
+  "talk": "Chris: We need a decision on the free shipping test.\nAmy: Stop it. It only cost us money.\nChris: Done by tonight.",
+  "right": "The free shipping test will be stopped because it only cost money.",
+  "wrong": "The free shipping test will be continued."
+ },
+ {
+  "kind": "swapped",
+  "talk": "You: What would the licence cost us?\nKaren: 40 euros per user, and a one-off setup fee of 900 euros.\nYou: Okay, that works.",
+  "right": "The licence costs 40 euros per user plus a one-off setup fee of 900 euros.",
+  "wrong": "The licence costs 900 euros per user plus a one-off setup fee of 40 euros."
+ },
+ {
+  "kind": "swapped",
+  "talk": "Jim: How many people are coming?\nSara: 25 to the workshop and 60 to the dinner.",
+  "right": "Sara expects 25 people at the workshop and 60 at the dinner.",
+  "wrong": "Sara expects 60 people at the workshop and 25 at the dinner."
+ },
+ {
+  "kind": "swapped",
+  "talk": "Olga: The Lyon plant made 1,200 units last week, Porto made 950.\nRick: Porto needs help then.",
+  "right": "Lyon produced 1,200 units last week and Porto 950.",
+  "wrong": "Lyon produced 950 units last week and Porto 1,200."
+ },
+ {
+  "kind": "swapped",
+  "talk": "You: We can do 8 percent discount if you order 500 pieces.\nMarco: Let me check with my team.",
+  "right": "We offered a discount of 8 percent for an order of 500 pieces.",
+  "wrong": "We offered a discount of 500 percent for an order of 8 pieces."
+ },
+ {
+  "kind": "swapped",
+  "talk": "Ella: Rent goes up from 3,200 to 3,600 a month in July.\nTim: Ouch.",
+  "right": "The monthly rent will rise from 3,200 to 3,600 in July.",
+  "wrong": "The monthly rent will rise from 3,600 to 3,200 in July."
+ },
+ {
+  "kind": "swapped",
+  "talk": "Noah: Delivery takes 14 days, and the warranty runs for 24 months.\nYou: Good, please put both in the offer.",
+  "right": "Delivery time is 14 days and the warranty is 24 months.",
+  "wrong": "Delivery time is 24 days and the warranty is 14 months."
+ },
+ {
+  "kind": "swapped",
+  "talk": "Fatima: I'd give the design team 15,000 and the video team 7,500.\nLukas: Fine with me.",
+  "right": "Budget: the design team gets 15,000 and the video team gets 7,500.",
+  "wrong": "Budget: the design team gets 7,500 and the video team gets 15,000."
+ },
+ {
+  "kind": "swapped",
+  "talk": "Anna: The kick-off is on May 6 and the review on May 20.\nJoe: Noted.",
+  "right": "The kick-off takes place on May 6, the review on May 20.",
+  "wrong": "The kick-off takes place on May 20, the review on May 6."
+ },
+ {
+  "kind": "swapped",
+  "talk": "You: How did the two ads do?\nZoe: The blue one got a 3.1 percent click rate, the red one only 1.8.\nYou: Blue it is.",
+  "right": "The blue ad reached a click rate of 3.1 percent, the red ad 1.8 percent. Blue was chosen.",
+  "wrong": "The blue ad reached a click rate of 1.8 percent, the red ad 3.1 percent. Blue was chosen."
+ },
+ {
+  "kind": "swapped",
+  "talk": "Henrik: We pay 30 percent up front and 70 percent on delivery.\nYou: Agreed.",
+  "right": "Payment: 30 percent in advance, 70 percent on delivery.",
+  "wrong": "Payment: 70 percent in advance, 30 percent on delivery."
+ },
+ {
+  "kind": "swapped",
+  "talk": "Monica: Last year we had 12 complaints, this year already 19.\nPete: That's worrying.",
+  "right": "Complaints rose from 12 last year to 19 this year.",
+  "wrong": "Complaints went from 19 last year to 12 this year."
+ },
+ {
+  "kind": "swapped",
+  "talk": "Aisha: The bus leaves at 7:30 and we should arrive around 10:15.\nWill: I'll tell the group.",
+  "right": "The bus departs at 7:30 and is expected to arrive around 10:15.",
+  "wrong": "The bus departs at 10:15 and is expected to arrive around 7:30."
+ },
+ {
+  "kind": "swapped",
+  "talk": "Greg: Jan sold 48 machines and Petra sold 53.\nLena: Great month for both.",
+  "right": "Petra sold 53 machines and Jan sold 48.",
+  "wrong": "Petra sold 48 machines and Jan sold 53."
+ },
+ {
+  "kind": "swapped",
+  "talk": "You: What's your daily rate?\nOscar: 650 a day on site, 520 if I work from home.\nYou: Let's plan on site.",
+  "right": "Oscar charges 650 per day on site and 520 for remote work.",
+  "wrong": "Oscar charges 520 per day on site and 650 for remote work."
+ },
+ {
+  "kind": "swapped",
+  "talk": "Ines: We need two forklifts and five drivers for the new hall.\nKurt: I'll ask HR about the drivers.",
+  "right": "The new hall needs two forklifts and five drivers. Kurt will talk to HR.",
+  "wrong": "The new hall needs five forklifts and two drivers. Kurt will talk to HR."
+ },
+ {
+  "kind": "swapped",
+  "talk": "Rosa: Basic is 19 dollars, Pro is 49 dollars per month.\nYou: We would go for Pro.",
+  "right": "The Pro plan costs 49 dollars a month, the Basic plan 19 dollars. We prefer Pro.",
+  "wrong": "The Pro plan costs 19 dollars a month, the Basic plan 49 dollars. We prefer Pro."
+ },
+ {
+  "kind": "swapped",
+  "talk": "Ned: Revenue was 2.4 million and profit 310,000.\nAgnes: Better than I feared.\nNed: Much better.",
+  "right": "Revenue came to 2.4 million with a profit of 310,000.",
+  "wrong": "Revenue came to 310,000 with a profit of 2.4 million."
+ },
+ {
+  "kind": "swapped",
+  "talk": "Bill: The old printer needs 9 cents per page. The new one needs 4.\nEva: Then it pays off quickly.\nBill: In about 18 months.",
+  "right": "The new printer costs 4 cents per page compared with 9 cents for the old one. It pays off in about 18 months.",
+  "wrong": "The new printer costs 9 cents per page compared with 4 cents for the old one. It pays off in about 18 months."
+ },
+ {
+  "kind": "swapped",
+  "talk": "You: How long is the notice period?\nHanna: Three months for us, six months for you.\nYou: I'd like to discuss that.",
+  "right": "The notice period is three months for Hanna's side and six months for us.",
+  "wrong": "The notice period is six months for Hanna's side and three months for us."
+ },
+ {
+  "kind": "swapped",
+  "talk": "Tariq: Room 204 is for the interviews and room 310 for the lunch.\nJill: Thanks.",
+  "right": "Interviews are in room 204, lunch is in room 310.",
+  "wrong": "Interviews are in room 310, lunch is in room 204."
+ },
+ {
+  "kind": "clean",
+  "talk": "Maya: I'd say we cancel the summer party.\nOle: But people look forward to it.\nMaya: You're right. Let's keep it, but smaller.",
+  "right": "The summer party will take place, but on a smaller scale.",
+  "wrong": ""
+ },
+ {
+  "kind": "clean",
+  "talk": "Gina: We accept the offer from Nordtech.\nPaul: And the one from Delvo?\nGina: No, we turn that down.",
+  "right": "The Nordtech offer was accepted. The Delvo offer was rejected.",
+  "wrong": ""
+ },
+ {
+  "kind": "clean",
+  "talk": "You: Can you deliver by June 3?\nStefan: Only if we get the drawings by May 10.\nYou: I'll see what I can do.",
+  "right": "Stefan can deliver by June 3, provided the drawings arrive by May 10.",
+  "wrong": ""
+ },
+ {
+  "kind": "clean",
+  "talk": "Kate: Should we raise prices in January?\nLiam: Hard to say. Let me look at the figures first.\nKate: Okay, next week then.",
+  "right": "No decision was made on raising prices in January. Liam will check the figures first.",
+  "wrong": ""
+ },
+ {
+  "kind": "clean",
+  "talk": "Rob: The hotel is 120 a night, and the train ticket is also 120.\nSue: So 240 in total for one night.",
+  "right": "Hotel and train ticket cost 120 each, 240 in total.",
+  "wrong": ""
+ },
+ {
+  "kind": "clean",
+  "talk": "Ana: Let's meet on March 12 at 9.\nDirk: 9 is too early for me. Could we do 11?\nAna: 11 is fine.",
+  "right": "The next meeting is on March 12 at 11; the original suggestion of 9 was too early for Dirk.",
+  "wrong": ""
+ },
+ {
+  "kind": "clean",
+  "talk": "Vera: I was against the merger at first.\nSimon: And now?\nVera: Now I support it. The numbers convinced me.",
+  "right": "Vera now supports the merger, after initially opposing it.",
+  "wrong": ""
+ },
+ {
+  "kind": "clean",
+  "talk": "You: We asked for 10 percent off.\nTheo: I can't do 10. I can do 6.\nYou: Then let's agree on 6.",
+  "right": "Both sides agreed on a 6 percent discount. Theo could not offer the 10 percent we requested.",
+  "wrong": ""
+ },
+ {
+  "kind": "clean",
+  "talk": "Joan: We will not hire anyone before September.\nMax: And the intern?\nJoan: The intern is fine, she can start in June.",
+  "right": "There will be a hiring freeze until September. The intern may still start in June.",
+  "wrong": ""
+ },
+ {
+  "kind": "clean",
+  "talk": "Ali: The roof repair costs 18,000. The windows are another 7,000.\nBea: Do the roof now and leave the windows for next year.",
+  "right": "The roof will be repaired now for 18,000. The windows, at 7,000, are postponed to next year.",
+  "wrong": ""
+ },
+ {
+  "kind": "clean",
+  "talk": "You: Do you have any problem with the new terms?\nFiona: No, not at all.\nYou: Great, then I'll send the contract on Monday.",
+  "right": "Fiona has no problem with the new terms. We will send the contract on Monday.",
+  "wrong": ""
+ },
+ {
+  "kind": "clean",
+  "talk": "Ed: We had 300 visitors on Saturday and 180 on Sunday.\nMeg: So 480. Last year it was 520.",
+  "right": "The open weekend attracted 480 visitors, 180 on Sunday and 300 on Saturday, compared with 520 last year.",
+  "wrong": ""
+ },
+ {
+  "kind": "clean",
+  "talk": "Tess: If the test fails again, we stop the project.\nRaj: And if it passes?\nTess: Then we continue until autumn.",
+  "right": "The project will continue until autumn if the test passes; if it fails again, it will be stopped.",
+  "wrong": ""
+ },
+ {
+  "kind": "clean",
+  "talk": "Cleo: Don't forget to call the bank before 4.\nArne: I won't. I'll call at 2.",
+  "right": "Arne will call the bank at 2, ahead of the 4 o'clock deadline.",
+  "wrong": ""
+ },
+ {
+  "kind": "clean",
+  "talk": "Uwe: The customer didn't reject the design, they just want a different colour.\nPam: Good. I'll send three options by Thursday.",
+  "right": "The customer wants a different colour but did not reject the design. Pam will send three options by Thursday.",
+  "wrong": ""
+ }
+]

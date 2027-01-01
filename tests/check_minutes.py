@@ -3,8 +3,10 @@
 Usage: python check_minutes.py transcript.txt minutes.md [--facts facts.json] [--speaker You]
 
 Finds numbers the transcript does not contain, action items without an owner, due date or real quote,
-owners and due dates that do not fit the quoted line, and statements by our side that conflict with approved facts. It cannot judge meaning; a person still
-reviews the minutes. Exit code: 0 clean, 1 findings, 2 bad input.
+owners and due dates that do not fit the quoted line, and statements by our side that conflict with approved facts.
+Two findings are hints from word rules: a number that stands with another number's unit (SWAP), and a decision that the
+transcript states the other way round (REVERSED). It cannot judge meaning; a person still reviews the minutes.
+Exit code: 0 clean, 1 findings, 2 bad input.
 """
 import argparse
 import json
@@ -17,26 +19,78 @@ UNITS = {w: i for i, w in enumerate("zero one two three four five six seven eigh
 TENS = {w: 10 * i for i, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)}
 SCALE = {"hundred": 100, "thousand": 1000, "k": 1000, "million": 10 ** 6, "m": 10 ** 6, "billion": 10 ** 9, "bn": 10 ** 9}
 
+CURRENCY = {"$": "dollar", "€": "euro", "£": "pound", "¥": "yuan"}
+# Words that carry no topic, so two sentences that share only these are not about the same thing.
+PLAIN = set("""a an the this that these those it its we our us you your they their them he she his her i my me to of in on at by for from
+with and or but so as is are was were be been being has have had do does did will would can could shall should may might must just also
+then now only about into over under than more less very all any some both each per there here what which who when where how why if not no
+yes ok okay well please thanks thank today meeting team side everyone decided decide decision one plan to go get let lets""".split())
+
+# Decisions: which way each word points. The idea of a trigger, its reach and the words that end it follows ConText.
+FOR = r"sa(?:y|ys|id) yes|agree(?:d|s)?|approve[ds]?|accept(?:ed|s)?|confirm(?:ed|s)?|sign(?:ed|s)? off|go(?:ing|es)? ahead|went ahead|going with|go with|went with|" \
+      r"proceed(?:ed|s)?|cho(?:ose|oses|se|sen)|adopt(?:ed|s)?|renew(?:ed|s)?|keep(?:ing|s)?|kept|in favou?r|happy with|move forward|moving forward"
+AGAINST = r"declin(?:e|ed|es|ing)|reject(?:ed|s)?|refuse[ds]?|turn(?:ed|ing)? down|cancel(?:s|led|ed|ling)?|drop(?:ped|ping|s)?|rul(?:e|ed|ing) out|" \
+          r"oppose[ds]?|against|scrap(?:ped|ping)?|abandon(?:ed)?|pull(?:ed|ing)? out|withdr[ae]wn?|withdrew|disagree[ds]?|postpon(?:e|ed|ing)|say no|said no"
+DECISION = re.compile(rf"\b(?:(?P<yes>{FOR})|(?P<no>{AGAINST}))\b")
+NOT = re.compile(r"\b(?:not(?! only)|never|cannot|no longer|(?!can't (?:believe|wait|help))\w+n't|nobody|no one|without|unable)\b")
+OPEN = re.compile(r"\b(?:if|whether|unless|until|might|maybe|perhaps|could|would|may|should|before we|consider\w*|discuss\w*|ask\w*|wait\w*)\b|\?")
+CLAUSE = re.compile(r"(?<=[.?!;])\s+|\n+|,?\s+\b(?:but|however|although|though|while|whereas|and)\b\s+|,\s+")
+
+
+def stem(word):
+    return re.sub(r"(?<=\w{3})(?:ies|es|s|ing|ed|e|y)$", "", word)
+
+
+def decisions(text):
+    """(topic words, True for and False against, clause) for each settled decision; questions and conditions are left out."""
+    out, recent = [], [set(), set(), set()]
+    for clause in CLAUSE.split(re.sub(r"[^\S\n]+", " ", text)):
+        low = re.sub(r"\bMay\b", "month", clause).lower().replace("\u2019", "'")
+        words = {stem(w) for w in re.findall(r"[a-z]{3,}", DECISION.sub(" ", NOT.sub(" ", low))) if w not in PLAIN}
+        verbs = list(DECISION.finditer(low))
+        echo = not words and all(v["yes"] and v["yes"].startswith(("agree", "confirm")) for v in verbs)  # "Yes, agreed." may support a no
+        if verbs and not echo and not OPEN.search(low):
+            # "agreed not to renew" and "declined to renew" are against, "refused to cancel" is for.
+            turns = sum(bool(v["no"]) for v in verbs) + len(NOT.findall(low[:verbs[-1].start()]))
+            out.append((words or set().union(*recent), turns % 2 == 0, clause.strip()))
+        recent = [*recent[1:], words]  # "No, we decline it." is about what was said just before
+    return out
+
 
 def numbers(text):
     """Numbers in digits or English words, as floats: "two and a half thousand" style is not supported."""
-    out, total, current, seen = [], 0, 0, False
+    return [n for n, _ in measured(text)]
+
+
+def measured(text):
+    """Every number with the words it counts: "$40 for 3 new vans" gives (40, {"dollar"}) and (3, {"new", "van"})."""
+    out, total, current, seen, start = [], 0, 0, False, 0
     tokens = re.findall(r"\d[\d,]*(?:\.\d+)?|[a-z]+|[^\sa-z\d]", text.lower().replace("-", " "))
 
-    def flush():
+    def flush(end):
         nonlocal total, current, seen
         if seen:
-            out.append(float(total + current))
+            units = {CURRENCY[t] for t in tokens[max(start - 1, 0):start] if t in CURRENCY}
+            for t in tokens[end:end + 2]:
+                if t in CURRENCY or t == "%":
+                    units.add(CURRENCY.get(t, "percent"))
+                elif len(t) < 3 or not t.isalpha() or t in PLAIN or t in UNITS or t in TENS:
+                    break
+                else:
+                    units.add(stem(t))
+            out.append((float(total + current), units))
         total, current, seen = 0, 0, False
     prev_digit = False
     for i, t in enumerate(tokens):
         if t[0].isdigit():
-            flush()
+            flush(i)
+            start = i
             current, seen, prev_digit = float(t.replace(",", "")), True, True
             continue
         if t in UNITS or t in TENS:
             if prev_digit:
-                flush()
+                flush(i)
+            start = start if seen else i
             current, seen = current + UNITS.get(t, TENS.get(t, 0)), True
         elif t in SCALE and seen and (len(t) > 2 or prev_digit):
             if SCALE[t] == 100:
@@ -46,9 +100,9 @@ def numbers(text):
         elif t == "and" and seen and not prev_digit and i + 1 < len(tokens) and (tokens[i + 1] in UNITS or tokens[i + 1] in TENS):
             continue
         else:
-            flush()
+            flush(i)
         prev_digit = False
-    flush()
+    flush(len(tokens))
     return out
 
 
@@ -83,6 +137,21 @@ def check(transcript, minutes, facts=(), speaker="You"):
     body = re.sub(r"\b\d{4}-\d{2}-\d{2}\b", "", body)
     for n in sorted(set(numbers(body)) - spoken):
         out.append(("number", f"{n:g} is in the minutes but not in the transcript"))
+    heard = [(n, u) for n, u in measured(transcript) if u]
+    for n, units in measured(body):
+        own = set().union(*(u for m, u in heard if m == n))
+        other = sorted({m for m, u in heard if u & units and m != n})
+        if own and other and not own & units:
+            out.append(("swap", f"{n:g} {' '.join(sorted(units))}: the transcript has {', '.join(f'{m:g}' for m in other)} there, "
+                                f"and {n:g} with {' '.join(sorted(own))}"))
+    prose = "\n".join(ln for ln in minutes.splitlines() if not ln.lstrip().startswith(("|", "#")))
+    talk = decisions(re.sub(r"(?m)^\s*(?:\[[^\]]*\]\s*)?[^:\n]{1,40}:\s*", "", transcript))
+    for topic, way, clause in decisions(prose):
+        same = [(len(topic & t), w, c) for t, w, c in talk if 2 * len(topic & t) > min(len(topic), len(t))]
+        most = max((x[0] for x in same), default=0)
+        best = [x for x in same if x[0] == most]
+        if best and best[-1][1] != way:
+            out.append(("reversed", f"{clause!r}, but the transcript says {best[-1][2]!r}"))
     found, rows = actions(minutes)
     if not found:
         out.append(("actions", "no action table with Action, Owner, Due and Evidence columns"))

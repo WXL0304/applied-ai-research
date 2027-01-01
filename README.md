@@ -13,7 +13,7 @@ Written by XLWave Labs with Claude.
 | Area | Item | Finding |
 |---|---|---|
 | Industry intelligence | [CORSIA unit supply](notes/corsia-unit-supply/README.md) | About 44 million units carried the needed label in early September 2026. IATA expects demand of 170 to 236 million for 2024 to 2026. |
-| Workflow experiments | [Checking AI meeting minutes](experiments/minutes-checker/README.md) | A simple script found 5 of 7 kinds of planted error. It missed reversed decisions and swapped numbers. |
+| Workflow experiments | [Checking AI meeting minutes](experiments/minutes-checker/README.md) | A simple script finds facts that were never said. Word rules now also give hints about reversed decisions and swapped numbers, but found only 9 of 45 such errors in a blind test. |
 
 Model and tool benchmarks, AI commercialization and technical notes will be added when there is something tested to report.
 
