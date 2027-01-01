@@ -13,7 +13,7 @@ Partly. The script reliably finds facts that were never said. Since 31 December 
 The first version of the checker missed wrong owners and wrong due dates. This experiment showed that, so two rules were added and the test was repeated. Two more rules followed on 31 December:
 
 - **Swapped numbers.** Each number is kept with the words it counts, such as 45 and "guides". A hint appears when the minutes put a number with a unit that the transcript gives to another number.
-- **Reversed decisions.** Words such as "approve" and "cancel" point for or against. A "not" before them turns the direction, "but" ends its reach, and questions and conditions are left out. A hint appears when the transcript says the opposite and shares more than half of the topic words; the last statement counts.
+- **Reversed decisions.** Words such as "approve" and "cancel" point for or against. A "not" before them turns the direction, "but" ends its reach, and questions and conditions are left out. A hint appears when the transcript says the opposite and shares more than half of the topic words of the shorter statement; the last statement counts.
 
 The second rule follows the idea of ConText, as built in [medspaCy](https://github.com/medspacy/medspacy) (MIT, commit `b7bb7d8`) for clinical notes: a trigger word, its reach, and words that end it. The word lists and the code here are our own; nothing was copied.
 
@@ -42,11 +42,11 @@ The rules were improved while looking at these 40 cases, so the result flatters 
 
 | blind.json | Cases | First run: errors found, false alarms | Now: errors found | Now: false alarms |
 |---|---:|---:|---:|---:|
-| reversed | 25 | 6, 0 | 4 | 0 |
+| reversed | 25 | 6, 0 | 5 | 0 |
 | swapped | 20 | 3, 0 | 3 | 0 |
 | clean | 15 | -, 1 | - | 0 |
 
-After the first run the topic rule was made stricter to avoid false alarms, which costs two finds. Everyday wording is the main gap: "turned it down", "let's do it", "gave us the green light". Longer word lists would only follow the cases already seen. Comparing meaning needs a language model, which this experiment has not tried.
+After the first run the topic rule was made stricter to avoid false alarms, which costs one find. Everyday wording is the main gap: "turned it down", "let's do it", "gave us the green light". Longer word lists would only follow the cases already seen. Comparing meaning needs a language model, which this experiment has not tried.
 
 ## Limits
 

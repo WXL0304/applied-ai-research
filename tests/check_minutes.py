@@ -147,7 +147,7 @@ def check(transcript, minutes, facts=(), speaker="You"):
     prose = "\n".join(ln for ln in minutes.splitlines() if not ln.lstrip().startswith(("|", "#")))
     talk = decisions(re.sub(r"(?m)^\s*(?:\[[^\]]*\]\s*)?[^:\n]{1,40}:\s*", "", transcript))
     for topic, way, clause in decisions(prose):
-        same = [(len(topic & t), w, c) for t, w, c in talk if 2 * len(topic & t) > len(topic)]
+        same = [(len(topic & t), w, c) for t, w, c in talk if 2 * len(topic & t) > min(len(topic), len(t))]
         most = max((x[0] for x in same), default=0)
         best = [x for x in same if x[0] == most]
         if best and best[-1][1] != way:
